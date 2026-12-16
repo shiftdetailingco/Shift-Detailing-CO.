@@ -4,7 +4,9 @@ import helmetImage from "./assets/capacete.jpg";
 import engineImage from "./assets/componentes.jpg";
 import polishImage from "./assets/polimento.jpg";
 import partsImage from "./assets/motor.jpg";
+import pedalImage from "./assets/bacalhaus.jpg";
 import carImage from "./assets/carro.jpg";
+import CatalogDownload from "./CatalogDownload";
 
 const WHATSAPP = "5541984633959";
 
@@ -62,13 +64,29 @@ const services: Service[] = [
     items: ["Partes metálicas e componentes compatíveis", "Preparação e pintura de bengalas", "Recuperação estética de tampas de motor"],
     note: "O serviço depende da avaliação do material e do estado atual da peça.",
   },
-  { id: "car-lavagem", category: "car", title: "Lavagem detalhada", messageTitle: "Lavagem detalhada automotiva", description: "Limpeza completa com alto padrão." },
-  { id: "car-vidros", category: "car", title: "Cristalização de vidros", description: "Visibilidade e segurança em qualquer condição." },
-  { id: "car-motor", category: "car", title: "Lavagem de motor", messageTitle: "Lavagem de motor automotivo", description: "Seu motor limpo e mais protegido." },
-  { id: "car-interno", category: "car", title: "Detalhamento interno", description: "Limpeza profunda e renovação do interior." },
-  { id: "car-descontaminacao", category: "car", title: "Descontaminação", messageTitle: "Descontaminação automotiva", description: "Remoção de impurezas da pintura e vidros." },
-  { id: "car-externo", category: "car", title: "Detalhamento externo", description: "Brilho intenso e proteção prolongada." },
-  { id: "car-polimento", category: "car", title: "Polimento automotivo", description: "Recupere o brilho e reduza imperfeições." },
+  {
+    id: "bacalhaus", category: "special", title: "Restauração de bacalhaus e pedaleiras",
+    image: pedalImage, imageAlt: "Pedaleira e suporte de pedal de uma motocicleta",
+    items: ["Avaliação do material e do estado atual da peça", "Restauração e uniformização do acabamento", "Proteção final adequada ao tipo de superfície"],
+    note: "O serviço depende da avaliação do material e do estado atual da peça.",
+  },
+  {
+    id: "car-lavagem", category: "car", title: "Lavagem detalhada", messageTitle: "Lavagem detalhada automotiva", price: 150,
+    description: "Serviço completo de limpeza e conservação, incluindo lavagem externa da lataria, aspiração interna de carpetes e estofados, aplicação de cera na pintura para realçar o brilho e proporcionar proteção, além da aplicação de selante nos plásticos externos, renovando sua aparência e auxiliando na conservação contra o desgaste.",
+  },
+  {
+    id: "car-detalhamento", category: "car", title: "Detalhamento especial", price: 200,
+    description: "Lavagem detalhada interna e externa, incluindo higienização de todas as superfícies internas com produtos antibacterianos, limpeza das entradas de ar-condicionado, aplicação de cera premium com SiO₂ na pintura e selante nos plásticos internos e externos, garantindo limpeza, brilho e proteção.",
+  },
+  { id: "car-parabrisa", category: "car", title: "Cristalização de parabrisa", price: 100 },
+  {
+    id: "car-motor", category: "car", title: "Lavagem e proteção de motor", messageTitle: "Lavagem e proteção de motor automotivo", price: 150,
+    description: "Limpeza do compartimento do motor, seguida da aplicação de verniz de motor, ajudando a conservar plásticos e borrachas, prevenir ressecamentos e renovar o acabamento.",
+  },
+  {
+    id: "car-vidros", category: "car", title: "Descontaminação de vidros", price: 60,
+    description: "Remoção de impurezas, manchas, marcas de chuva ácida e resíduos impregnados nos vidros, restaurando a transparência e melhorando a visibilidade.",
+  },
 ];
 
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -85,12 +103,10 @@ function PlusIcon({ selected = false }: { selected?: boolean }) {
 function CarServiceIcon({ id }: { id: string }) {
   const paths: Record<string, React.ReactNode> = {
     "car-lavagem": <path d="M12 3.5c2.6 3.1 4.3 5.6 4.3 8a4.3 4.3 0 1 1-8.6 0c0-2.4 1.7-4.9 4.3-8Z" />,
-    "car-vidros": <><path d="M12 3.5 5 5.8v5.4c0 4.4 3 7.6 7 9.3 4-1.7 7-4.9 7-9.3V5.8L12 3.5Z" /><path d="m9 11.6 2.1 2.1 4-4.2" /></>,
+    "car-detalhamento": <><path d="m12 3 2.1 5.2L19 10.5l-4.9 2.3L12 18l-2.1-5.2L5 10.5l4.9-2.3L12 3Z" /><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" /></>,
+    "car-parabrisa": <><path d="M4 12c.7-4 2.8-6.5 8-6.5s7.3 2.5 8 6.5c-1.7 3-4 4.5-8 4.5s-6.3-1.5-8-4.5Z" /><path d="m8 14 6-8" /></>,
     "car-motor": <><path d="M7 8h4V5h3v3h3v3h2v5h-2v2h-3v-2H7v2H4v-2H2v-5h2V8h3Z" /><path d="M7 10.5h10" /></>,
-    "car-interno": <><path d="M8 4h5a3 3 0 0 1 3 3v1h1.5a2.5 2.5 0 0 1 2.5 2.5V16a2.5 2.5 0 0 1-2.5 2.5H14l-1.6 2H9.4L7.8 18H6.5A2.5 2.5 0 0 1 4 15.5V10a2.5 2.5 0 0 1 2.5-2.5H8V7a3 3 0 0 1 0-3Z" /><path d="M8 12.5h8" /></>,
-    "car-descontaminacao": <><circle cx="12" cy="12" r="2.2" /><circle cx="5.5" cy="6.5" r="1.8" /><circle cx="18.5" cy="6.5" r="1.8" /><circle cx="5.5" cy="17.5" r="1.8" /><circle cx="18.5" cy="17.5" r="1.8" /><path d="m7 7.8 3.2 2.4M17 7.8l-3.2 2.4M7 16.2l3.2-2.4M17 16.2l-3.2-2.4" /></>,
-    "car-externo": <><path d="m4 9 3.5-4h9L20 9l-6.5 10L4 9Z" /><path d="M4 9h16M8.5 5 12 19 15.5 5M12 19 8.5 9l3.5-4 3.5 4L12 19" /></>,
-    "car-polimento": <><path d="M5 19h14" /><path d="M8 19v-4h8v4" /><path d="M10 15V9.5L7.8 7.3A2.2 2.2 0 0 1 7.3 4h4.4a2.2 2.2 0 0 1 1.6.7L15 7h2.2a2.2 2.2 0 0 1 2.2 2.2V15" /><path d="m7 8 2 2" /></>,
+    "car-vidros": <><path d="M5 4h14v16H5z" /><path d="m8 16 8-12M12 16h5" /></>,
   };
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[id] || paths["car-lavagem"]}</svg>;
 }
@@ -268,7 +284,7 @@ export default function App() {
             </div>
             <p>Serviços para renovar, proteger e preservar o que acompanha você em cada caminho.</p>
           </div>
-          <div className="service-grid">
+          <div className="service-grid service-grid--special">
             {services.filter((service) => service.category === "special").map((service) => (
               <ServiceCard key={service.id} service={service} selected={selectedIds.includes(service.id)} onToggle={() => toggle(service.id)} />
             ))}
@@ -283,7 +299,7 @@ export default function App() {
               <p className="eyebrow"><span /> Estética automotiva premium</p>
               <h2 id="car-title">Seu carro sempre<br />no <span>melhor nível</span>.</h2>
               <p>Cuidado, proteção e brilho em cada detalhe.</p>
-              <span className="car-banner__badge">Valores sob avaliação</span>
+              <span className="car-banner__badge">Serviços para carros</span>
             </div>
           </div>
 
@@ -292,7 +308,7 @@ export default function App() {
               <p className="eyebrow"><span /> Nossos serviços</p>
               <h2>Carros<span>.</span></h2>
             </div>
-            <p>Escolha um ou mais serviços. O valor final é definido após a avaliação do veículo.</p>
+            <p>Escolha um ou mais serviços para o seu carro e confirme o orçamento pelo WhatsApp.</p>
           </div>
 
           <div className="car-grid">
@@ -303,8 +319,8 @@ export default function App() {
                   <span className="car-card__icon"><CarServiceIcon id={service.id} /></span>
                   <span className="car-card__body">
                     <strong>{service.title}</strong>
-                    <small>{service.description}</small>
-                    <span className="car-card__price">Sob avaliação</span>
+                    {service.description && <small>{service.description}</small>}
+                    <span className={`car-card__price${service.price !== undefined ? " car-card__price--value" : ""}`}>{service.price !== undefined ? money(service.price) : "Sob avaliação"}</span>
                   </span>
                   <span className="car-card__action"><span>{selected ? "Selecionado" : "Selecionar"}</span><PlusIcon selected={selected} /></span>
                 </button>
@@ -322,7 +338,7 @@ export default function App() {
               <div className="car-benefit" key={benefit.label}><BenefitIcon id={benefit.icon} /><span>{benefit.label}</span></div>
             ))}
           </div>
-          <p className="catalog-note">Os serviços de carro ainda não possuem valor definido. O orçamento é feito após a avaliação do veículo.</p>
+          <p className="catalog-note">Confirme o orçamento e a disponibilidade pelo WhatsApp: (41) 98463-3959.</p>
         </section>
       </main>
 
@@ -331,7 +347,10 @@ export default function App() {
           <div><p className="eyebrow"><span /> Vamos conversar?</p><h2>O próximo detalhe<br />é o seu<span>.</span></h2></div>
           <div className="footer__contact"><p>Escolha seus serviços ou fale diretamente conosco.</p><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer"><WhatsAppIcon /> (41) 98463-3959 <ArrowIcon /></a></div>
         </div>
-        <div className="container footer__bottom"><Logo /><p>Detalhes que fazem a diferença.</p><a href="#inicio">Voltar ao início</a></div>
+        <div className="container footer__bottom">
+          <Logo /><p>Detalhes que fazem a diferença.</p>
+          <div className="footer__links"><CatalogDownload /><a href="#inicio">Voltar ao início</a></div>
+        </div>
       </footer>
 
       {chosen.length > 0 && (
